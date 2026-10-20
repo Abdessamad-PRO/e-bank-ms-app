@@ -25,7 +25,7 @@ public class EbankRestController {
         return ebankService.save(account);
     }
 
-    @GetMapping("/account{id}")
+    @GetMapping("/account/{id}")
     public BankAccount getBankAccountById(@PathVariable String id){
 
         return ebankService.getBankAccountById(id);
