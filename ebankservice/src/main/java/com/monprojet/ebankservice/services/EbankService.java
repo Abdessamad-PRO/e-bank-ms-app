@@ -2,7 +2,6 @@ package com.monprojet.ebankservice.services;
 
 import com.monprojet.ebankservice.entities.BankAccount;
 import com.monprojet.ebankservice.repository.BankAccountRepository;
-import com.netflix.discovery.provider.Serializer;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
