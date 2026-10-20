@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 public interface CustomerRestClient {
 
     @GetMapping("/customers/{id}")
-    // si le service n'est pas disponible
+    // si le service n'est pas disponible le circuit broker
     @CircuitBreaker(name ="customerService", fallbackMethod = "getDefaultCustomer")
     Customer getCustomerById(@PathVariable Long id);
 
