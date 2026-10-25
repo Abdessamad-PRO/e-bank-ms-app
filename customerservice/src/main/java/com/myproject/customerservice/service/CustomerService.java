@@ -24,8 +24,10 @@ public class CustomerService {
     public Customer getCustomerById(@McpToolParam(description = "The customer id") Long id) {
         return customerRepository.findById(id).orElseThrow(()-> new RuntimeException("Customer not found"));
     }
+
     @McpTool(description = "Save a new customer")
-    public Customer saveCustomer(@McpToolParam(description ="The customer to save(name, email)" ) Customer customer) {
+    public Customer saveCustomer(@McpToolParam(description = "The customer to save (name, email)") Customer customer) {
+        customer.setId(null);
         return customerRepository.save(customer);
     }
     @McpTool(description = "Delete a customer")
