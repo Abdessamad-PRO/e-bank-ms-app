@@ -7,14 +7,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EbankChatbotController {
-    private EbankAIAgent ebankAIAgent;
+    private final EbankAIAgent ebankAIAgent;
 
     public EbankChatbotController(EbankAIAgent ebankAIAgent) {
         this.ebankAIAgent = ebankAIAgent;
     }
 
     @GetMapping("/chat")
-    public String chat(@RequestParam(name="query", defaultValue = "Bonjour") String query){
-        return ebankAIAgent.chat(query);
+    public String chat(
+            @RequestParam(name="query", defaultValue = "Bonjour") String query,
+            @RequestParam(name="conversationId", defaultValue = "default-user") String conversationId
+    ){
+        return ebankAIAgent.chat(query, conversationId);
     }
 }

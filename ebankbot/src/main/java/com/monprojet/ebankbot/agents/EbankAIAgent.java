@@ -8,8 +8,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EbankAIAgent {
-    private ChatClient chatClient;
-
+    private final ChatClient chatClient;
     public EbankAIAgent(ChatClient.Builder chatClient,
                         ChatMemory chatMemory, ToolCallbackProvider tools) {
         this.chatClient = chatClient
@@ -18,7 +17,11 @@ public class EbankAIAgent {
                 .build();
     }
 
-    public String chat(String query){
-        return chatClient.prompt(query).call().content();
+    public String chat(String query, String conversationId) {
+        return chatClient.prompt(query)
+                // Utilisation explicite de la clé texte standard de Spring AI
+                .advisors(advisorSpec -> advisorSpec.param("chat_memory_conversation_id", conversationId))
+                .call()
+                .content();
     }
 }
