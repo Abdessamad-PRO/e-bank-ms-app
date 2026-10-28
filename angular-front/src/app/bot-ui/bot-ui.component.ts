@@ -1,0 +1,24 @@
+ import {Component, inject} from '@angular/core';
+ import {FormsModule} from '@angular/forms';
+ import {HttpClient} from '@angular/common/http';
+ import {Observable} from 'rxjs';
+ import {AsyncPipe} from '@angular/common';
+
+@Component({
+  selector: 'app-bot-ui',
+  imports: [
+    FormsModule,
+    AsyncPipe
+  ],
+  templateUrl: './bot-ui.component.html',
+  styleUrl: './bot-ui.component.css'
+})
+export class BotUiComponent {
+ query:any;
+ http=inject(HttpClient);
+ response$! : Observable<any>
+  protected askAgent() {
+    this.response$ = this.http
+      .get("http://localhost:9999/EBANKBOT/chat?query="+this.query, {responseType:"text"})
+  }
+}

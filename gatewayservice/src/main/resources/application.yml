@@ -1,17 +1,21 @@
+server:
+  port: 9999
+
 spring:
+  application:
+    name: gatewayservice
   cloud:
     gateway:
-      server:
-        webflux:
-          globalcors:
-            cors-configurations:
-              '[/**]':
-                allowed-origins:
-                  - "*"
-                allowed-methods:
-                  - "*"
-                allowed-headers:
-                  - "*"
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: ebank-service-route
+          uri: lb://EBANKSERVICE
+          predicates:
+            - Path=/EBANKSERVICE/**
+          filters:
+            - RewritePath=/EBANKSERVICE/(?<segment>.*), /${segment}
 #spring:
 #  cloud:
 #    gateway:
