@@ -3,12 +3,14 @@
  import {HttpClient} from '@angular/common/http';
  import {Observable} from 'rxjs';
  import {AsyncPipe} from '@angular/common';
+ import {MarkdownComponent} from 'ngx-markdown';
 
 @Component({
   selector: 'app-bot-ui',
   imports: [
     FormsModule,
-    AsyncPipe
+    AsyncPipe,
+    MarkdownComponent
   ],
   templateUrl: './bot-ui.component.html',
   styleUrl: './bot-ui.component.css'

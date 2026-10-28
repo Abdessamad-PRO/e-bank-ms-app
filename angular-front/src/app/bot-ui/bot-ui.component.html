@@ -7,7 +7,7 @@
   </div>
   <div class="card-body">
     @if(response$ |async; as botResponse){
-      <markdown>
+      <markdown [data]="botResponse"></markdown>
     }
   </div>
 </div>
