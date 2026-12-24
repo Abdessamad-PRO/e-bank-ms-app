@@ -8,7 +8,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
 
   // Ne pas ajouter le token aux appels externes
-  if (!req.url.startsWith('/api/')) {
+  if (!req.url.startsWith('http://localhost:9999/')) {
     return next(req);
   }
 
@@ -27,7 +27,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
       const authenticatedRequest = req.clone({
         setHeaders: {
-          Authorization: `Bearer ${token}` 
+          Authorization: `Bearer ${token}`
         }
       });
 
