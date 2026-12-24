@@ -1,16 +1,36 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {
+  ApplicationConfig,
+  provideAppInitializer,
+  inject
+} from '@angular/core';
+
+import {
+  provideRouter
+} from '@angular/router';
+
+import {
+  provideHttpClient,
+  withInterceptors
+} from '@angular/common/http';
 
 import { routes } from './app.routes';
-import {provideHttpClient, withInterceptors} from '@angular/common/http';
-import {provideMarkdown} from 'ngx-markdown';
+import { AuthService } from './core/auth/auth.service';
+import { authInterceptor } from './core/auth/auth.interceptor';
 import {loadingInterceptorInterceptor} from './interceptors/loading-interceptor.interceptor';
+import {provideMarkdown} from 'ngx-markdown';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([loadingInterceptorInterceptor])),
+
+    provideHttpClient(
+      withInterceptors([authInterceptor, loadingInterceptorInterceptor])
+    ),
+
+    provideAppInitializer(() => {
+      return inject(AuthService).init();
+    }),
+
     provideMarkdown()
   ]
 };
