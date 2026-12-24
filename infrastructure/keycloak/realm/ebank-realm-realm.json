@@ -1,0 +1,89 @@
+{
+  "realm": "ebank-realm",
+  "enabled": true,
+  "displayName": "E-Bank Authentication",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT",
+        "description": "Utilisateur client E-Bank"
+      },
+      {
+        "name": "CONSEILLER",
+        "description": "Conseiller bancaire E-Bank"
+      }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "ebank-angular",
+      "name": "E-Bank Angular Frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:4200",
+      "baseUrl": "/",
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+
+  "users": [
+    {
+      "username": "client1",
+      "enabled": true,
+      "email": "client1@ebank.local",
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Client123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "username": "conseiller1",
+      "enabled": true,
+      "email": "conseiller1@ebank.local",
+      "emailVerified": true,
+      "firstName": "Conseiller",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Conseiller123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CONSEILLER"
+      ]
+    }
+  ]
+}
