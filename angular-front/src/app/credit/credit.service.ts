@@ -37,6 +37,10 @@ export class CreditService {
     return this.http.post<Demande>(this.url, { montant, dureeMois });
   }
 
+  codeTelegram() {
+    return this.http.post<{ code: string }>('http://localhost:9999/CREDITSERVICE/telegram/code', {});
+  }
+
   mesDemandes() {
     return this.http.get<Demande[]>(`${this.url}/mes-demandes`);
   }

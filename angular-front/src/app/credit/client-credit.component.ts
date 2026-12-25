@@ -21,6 +21,15 @@ export class ClientCreditComponent implements OnInit {
   readonly erreur = signal('');
   readonly demandes = signal<Demande[]>([]);
 
+  readonly code = signal('');
+
+  lierTelegram() {
+    this.api.codeTelegram().subscribe({
+      next: r => this.code.set(r.code),
+      error: () => this.erreur.set('Impossible de générer le code.')
+    });
+  }
+
   ngOnInit() {
     this.charger();
   }

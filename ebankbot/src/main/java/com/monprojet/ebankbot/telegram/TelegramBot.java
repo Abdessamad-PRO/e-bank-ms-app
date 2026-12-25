@@ -21,7 +21,10 @@ public class TelegramBot extends TelegramLongPollingBot {
 
     private EbankAIAgent aiAgent;
 
-    public TelegramBot(EbankAIAgent aiAgent) {
+    private final CreditDialogue creditDialogue;
+
+    public TelegramBot(EbankAIAgent aiAgent, CreditDialogue creditDialogue) {
+        this.creditDialogue = creditDialogue;
         this.aiAgent = aiAgent;
     }
 
@@ -56,7 +59,13 @@ public class TelegramBot extends TelegramLongPollingBot {
             String conversationId = "telegram-" + chatId;
 
             // Appel à ton agent IA bancaire
-            String responseText = aiAgent.chat(userQuery, conversationId);
+            // Les commandes de credit sont gerees sans l'IA (conversation privee uniquement)
+            String responseText = update.getMessage().getChat().isUserChat()
+                    ? creditDialogue.traiter(chatId, userQuery)
+                    : null;
+            if (responseText == null) {
+                responseText = aiAgent.chat(userQuery, conversationId);
+            }
 
             // Préparation et envoi de la réponse à l'utilisateur
             SendMessage message = new SendMessage();
