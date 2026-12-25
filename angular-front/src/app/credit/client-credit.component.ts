@@ -1,11 +1,12 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DonutComponent } from '../shared/donut.component';
 import { CreditService, Demande, LIBELLES } from './credit.service';
 
 @Component({
   selector: 'app-client-credit',
-  imports: [FormsModule, DatePipe, DecimalPipe],
+  imports: [DonutComponent, FormsModule, DatePipe, DecimalPipe],
   templateUrl: './client-credit.component.html'
 })
 export class ClientCreditComponent implements OnInit {
@@ -29,6 +30,15 @@ export class ClientCreditComponent implements OnInit {
       error: () => this.erreur.set('Impossible de générer le code.')
     });
   }
+
+  private parts(champ: 'statut' | 'canal', valeurs: [string, string, string][]) {
+    return valeurs.map(([cle, nom, couleur]) =>
+      ({ nom, couleur, valeur: this.demandes().filter(d => d[champ] === cle).length }));
+  }
+  readonly parStatut = computed(() => this.parts('statut', [
+    ['EN_ATTENTE', 'En attente', '#F5A623'], ['ACCEPTEE', 'Acceptées', '#12A97B'], ['REFUSEE', 'Refusées', '#E0364C']]));
+  readonly parCanal = computed(() => this.parts('canal', [
+    ['ANGULAR', 'Application web', '#1F5EFF'], ['TELEGRAM', 'Telegram', '#7C3AED']]));
 
   ngOnInit() {
     this.charger();

@@ -27,6 +27,11 @@
     </div>
   }
 
+  <div class="row">
+    <div class="col-lg-6"><app-donut titre="Statuts (toutes les demandes)" [parts]="parStatut()" /></div>
+    <div class="col-lg-6"><app-donut titre="Canaux de dépôt" [parts]="parCanal()" /></div>
+  </div>
+
   <div class="d-flex justify-content-between">
     <h4>Toutes les demandes</h4>
     <button class="btn btn-outline-secondary btn-sm" (click)="actualiser()">Actualiser</button>

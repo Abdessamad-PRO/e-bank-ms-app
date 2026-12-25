@@ -1,12 +1,13 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
+import { DonutComponent } from '../shared/donut.component';
 import { CreditService, Demande, LIBELLES, TableauDeBord } from './credit.service';
 
 @Component({
   selector: 'app-conseiller-credit',
-  imports: [FormsModule, DatePipe, DecimalPipe],
+  imports: [DonutComponent, FormsModule, DatePipe, DecimalPipe],
   templateUrl: './conseiller-credit.component.html'
 })
 export class ConseillerCreditComponent implements OnInit {
@@ -20,6 +21,15 @@ export class ConseillerCreditComponent implements OnInit {
   readonly stats = signal<TableauDeBord | null>(null);
   readonly demandes = signal<Demande[]>([]);
   readonly erreur = signal('');
+
+  private parts(champ: 'statut' | 'canal', valeurs: [string, string, string][]) {
+    return valeurs.map(([cle, nom, couleur]) =>
+      ({ nom, couleur, valeur: this.demandes().filter(d => d[champ] === cle).length }));
+  }
+  readonly parStatut = computed(() => this.parts('statut', [
+    ['EN_ATTENTE', 'En attente', '#F5A623'], ['ACCEPTEE', 'Acceptées', '#12A97B'], ['REFUSEE', 'Refusées', '#E0364C']]));
+  readonly parCanal = computed(() => this.parts('canal', [
+    ['ANGULAR', 'Application web', '#1F5EFF'], ['TELEGRAM', 'Telegram', '#7C3AED']]));
 
   ngOnInit() {
     this.actualiser();

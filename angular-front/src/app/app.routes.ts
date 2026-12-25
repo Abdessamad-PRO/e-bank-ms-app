@@ -27,10 +27,12 @@ export const routes: Routes = [
     children: [
       {
         path: 'accounts',
+        canActivate: [roleGuard('CONSEILLER')],
         component: AccountsComponent
       },
       {
         path: 'bot',
+        canActivate: [roleGuard('CONSEILLER')],
         component: BotUiComponent
       },
       {
@@ -50,11 +52,6 @@ export const routes: Routes = [
         canActivate: [roleGuard('CLIENT')],
         loadComponent: () =>
           import('./credit/notifications.component').then(m => m.NotificationsComponent)
-      },
-      {
-        path: '',
-        redirectTo: 'accounts',
-        pathMatch: 'full'
       }
     ]
   },

@@ -1,5 +1,6 @@
 <div class="container mt-4">
   <h3>Demande de crédit</h3>
+  <app-donut titre="Mes demandes par statut" [parts]="parStatut()" />
 
   @if (reference()) {
     <div class="alert alert-success">Demande enregistrée. Référence : <strong>{{ reference() }}</strong></div>

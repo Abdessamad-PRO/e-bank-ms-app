@@ -3,7 +3,7 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.min.css";
 
-:root{--encre:#0E2A47;--vert:#11805F;--or:#D9A441;--brume:#F3F6F8;--bs-body-font-family:'Manrope',system-ui,sans-serif}
+:root{--encre:#0A2A5E;--vert:#1F5EFF;--or:#D9A441;--brume:#F3F6F8;--bs-body-font-family:'Manrope',system-ui,sans-serif}
 body{background:var(--brume);color:#1d2b3a}
 h3,h4{font-weight:800;color:var(--encre)}
 .navbar.bg-light{background:var(--encre)!important;border-bottom:3px solid var(--or);padding:.7rem 1rem}
@@ -14,13 +14,13 @@ h3,h4{font-weight:800;color:var(--encre)}
 .navbar .btn-outline-danger{--bs-btn-color:#fff;--bs-btn-border-color:#7f93ab}
 .btn{border-radius:10px;font-weight:600;transition:transform .15s,box-shadow .15s,background-color .2s}
 .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px rgba(14,42,71,.2)}
-.btn-primary,.btn-success{--bs-btn-bg:var(--vert);--bs-btn-border-color:var(--vert);--bs-btn-hover-bg:#0c6349;--bs-btn-hover-border-color:#0c6349;--bs-btn-active-bg:#0c6349;--bs-btn-disabled-bg:#7fae9f;--bs-btn-disabled-border-color:#7fae9f}
+.btn-primary,.btn-success{--bs-btn-bg:var(--vert);--bs-btn-border-color:var(--vert);--bs-btn-hover-bg:#1546c7;--bs-btn-hover-border-color:#1546c7;--bs-btn-active-bg:#1546c7;--bs-btn-disabled-bg:#7fae9f;--bs-btn-disabled-border-color:#7fae9f}
 .form-control{border-radius:10px;padding:.6rem .8rem;transition:.2s}
-.form-control:focus{border-color:var(--vert);box-shadow:0 0 0 4px rgba(17,128,95,.18)}
+.form-control:focus{border-color:var(--vert);box-shadow:0 0 0 4px rgba(31,94,255,.18)}
 .card{border:1px solid #dde5ec;border-radius:14px}
-.table{background:#fff;border-radius:14px;overflow:hidden;--bs-table-hover-bg:#eaf5f1}
+.table{background:#fff;border-radius:14px;overflow:hidden;--bs-table-hover-bg:#eef3ff}
 .table thead th{background:#e6edf3;color:var(--encre)}
-.table tbody tr:hover>*{background:#eaf5f1}
+.table tbody tr:hover>*{background:#eef3ff}
 app-client-credit .container,app-conseiller-credit .container{overflow-x:auto;padding-bottom:2rem}
 .statut{display:inline-block;padding:.2rem .7rem;border-radius:99px;font-weight:600;white-space:nowrap}
 .EN_ATTENTE{background:#fdf1d6;color:#7a5200}.ACCEPTEE{background:#d9f2e8;color:#0b5c43}.REFUSEE{background:#fbe0e0;color:#8f1f1f}

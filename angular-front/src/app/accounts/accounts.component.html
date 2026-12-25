@@ -25,6 +25,7 @@
         <p class="error-message">{{state.errorMessage}}</p>
       </div>
     } @else if (state.status==RequestStatus.SUCCESS){
+      <app-donut titre="Répartition des soldes (MAD)" [parts]="parts()" />
       <div class="accounts-grid">
         @for (acc of state.accounts; track acc.id) {
           <div class="account-card" [class.account-savings]="acc.type === 'SAVING-ACCOUNT'" [class.account-current]="acc.type === 'CURRENT-ACCOUNT'">
@@ -71,16 +72,6 @@
                   <span class="detail-value">#{{acc.customerId}}</span>
                 </div>
               </div>
-            </div>
-            
-            <div class="card-footer">
-              <button class="btn-view">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-                Voir détails
-              </button>
             </div>
           </div>
         }

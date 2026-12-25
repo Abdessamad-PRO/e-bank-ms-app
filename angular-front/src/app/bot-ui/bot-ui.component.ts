@@ -27,7 +27,7 @@ export class BotUiComponent {
   }
   protected askAgentStream() {
     this.response$ = this.http
-      .get("http://localhost:9999/EBANKBOT/chatStream?query="+this.query,
+      .get("http://localhost:9999/EBANKBOT/chatStream?query="+encodeURIComponent(this.query),
         {responseType:"text", observe:"events", reportProgress:true})
       .pipe(map(event=>{
         switch(event.type){
