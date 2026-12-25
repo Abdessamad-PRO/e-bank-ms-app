@@ -13,6 +13,7 @@ services:
     volumes:
       - keycloak_data:/opt/keycloak/data
       - ./infrastructure/keycloak/realm:/opt/keycloak/data/import:ro
+      - ./infrastructure/keycloak/themes/ebank:/opt/keycloak/themes/ebank:ro
     networks:
       - ebank-network
 

@@ -44,7 +44,7 @@
           <td>{{ d.dureeMois }} mois</td>
           <td>{{ d.canal }}</td>
           <td>{{ d.dateDepot | date:'dd/MM/yyyy HH:mm' }}</td>
-          <td>{{ libelles[d.statut] }}</td>
+          <td><span class="statut {{ d.statut }}">{{ libelles[d.statut] }}</span></td>
           <td>
             @if (d.statut === 'EN_ATTENTE') {
               <input class="form-control mb-1" placeholder="Motif (obligatoire)" maxlength="250"

@@ -1,5 +1,6 @@
 {
   "realm": "ebank-realm",
+  "loginTheme": "ebank",
   "enabled": true,
   "displayName": "E-Bank Authentication",
   "sslRequired": "none",
