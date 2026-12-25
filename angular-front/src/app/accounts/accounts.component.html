@@ -1,34 +1,101 @@
-<div class="p-3">
+<div class="accounts-container">
+  <div class="accounts-header">
+    <h2 class="accounts-title">Mes Comptes Bancaires</h2>
+    <p class="accounts-subtitle">Gérez et visualisez tous vos comptes</p>
+  </div>
+
   @if(loadService.isloading()){
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
+    <div class="loading-container">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="loading-text">Chargement de vos comptes...</p>
     </div>
   }
+
   @if(accounts$|async; as state){
     @if(state.status==RequestStatus.ERROR){
-      <div class="text-danger">
-        {{state.errorMessage}}
+      <div class="error-container">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h3 class="error-title">Erreur de chargement</h3>
+        <p class="error-message">{{state.errorMessage}}</p>
       </div>
     } @else if (state.status==RequestStatus.SUCCESS){
-      <table>
-        <thead>
-        <tr>
-          <th>ID</th><th>Balance</th><th>Date</th><th>Type</th><th>CustomerId</th>
-        </tr>
-        </thead>
-        <tbody>
-          @for (acc of state.accounts; track acc) {
-            <tr>
-              <td>{{acc.id}}</td>
-              <td>{{acc.balance}}</td>
-              <td>{{acc.createdAt}}</td>
-              <td>{{acc.type}}</td>
-              <td>{{acc.customerId}}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+      <div class="accounts-grid">
+        @for (acc of state.accounts; track acc.id) {
+          <div class="account-card" [class.account-savings]="acc.type === 'SAVING-ACCOUNT'" [class.account-current]="acc.type === 'CURRENT-ACCOUNT'">
+            <div class="card-header">
+              <div class="account-icon">
+                @if (acc.type === 'SAVING-ACCOUNT') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                }
+              </div>
+              <div class="account-type-badge">
+                @if (acc.type === 'SAVING-ACCOUNT') {
+                  <span class="badge badge-savings">Épargne</span>
+                } @else {
+                  <span class="badge badge-current">Courant</span>
+                }
+              </div>
+            </div>
+            
+            <div class="card-body">
+              <div class="account-id">
+                <span class="label">Numéro de compte</span>
+                <span class="value">{{formatAccountId(acc.id || '')}}</span>
+              </div>
+              
+              <div class="account-balance">
+                <span class="label">Solde</span>
+                <span class="value balance-amount">{{formatBalance(acc.balance || 0)}}</span>
+              </div>
+              
+              <div class="account-details">
+                <div class="detail-row">
+                  <span class="detail-label">Date de création</span>
+                  <span class="detail-value">{{formatDate(acc.createdAt || '')}}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">ID Client</span>
+                  <span class="detail-value">#{{acc.customerId}}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card-footer">
+              <button class="btn-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Voir détails
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+      
+      @if (state.accounts && state.accounts.length === 0) {
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+          <h3>Aucun compte trouvé</h3>
+          <p>Vous n'avez pas encore de compte bancaire.</p>
+        </div>
+      }
     }
-
   }
 </div>

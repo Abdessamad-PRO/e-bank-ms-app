@@ -28,4 +28,28 @@ export class AccountsComponent {
     )
 
   protected readonly RequestStatus = RequestStatus;
+
+  formatAccountId(id: string): string {
+    if (!id) return '';
+    // Format account ID with spaces for better readability
+    return id.match(/.{1,4}/g)?.join(' ') || id;
+  }
+
+  formatBalance(balance: number): string {
+    if (balance === null || balance === undefined) return '0,00 €';
+    return new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(balance);
+  }
+
+  formatDate(date: string): string {
+    if (!date) return '';
+    const d = new Date(date);
+    return new Intl.DateTimeFormat('fr-FR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    }).format(d);
+  }
 }

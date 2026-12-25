@@ -1,0 +1,288 @@
+.accounts-container {
+  padding: 0;
+}
+
+.accounts-header {
+  margin-bottom: 2rem;
+}
+
+.accounts-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0E2A47;
+  margin: 0 0 0.5rem 0;
+}
+
+.accounts-subtitle {
+  font-size: 1rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+}
+
+.loading-text {
+  color: #6c757d;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.error-icon {
+  width: 64px;
+  height: 64px;
+  color: #dc3545;
+  margin-bottom: 0.5rem;
+}
+
+.error-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #dc3545;
+  margin: 0;
+}
+
+.error-message {
+  color: #6c757d;
+  margin: 0;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.account-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.account-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.account-card.account-current {
+  border-top: 4px solid #11805F;
+}
+
+.account-card.account-savings {
+  border-top: 4px solid #D9A441;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-bottom: 1px solid #e9ecef;
+}
+
+.account-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.account-icon svg {
+  width: 24px;
+  height: 24px;
+  color: #0E2A47;
+}
+
+.account-current .account-icon svg {
+  color: #11805F;
+}
+
+.account-savings .account-icon svg {
+  color: #D9A441;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-current {
+  background: linear-gradient(135deg, #11805F 0%, #0d6b4f 100%);
+  color: white;
+}
+
+.badge-savings {
+  background: linear-gradient(135deg, #D9A441 0%, #b8923a 100%);
+  color: white;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.account-id,
+.account-balance {
+  margin-bottom: 1.25rem;
+}
+
+.account-id .label,
+.account-balance .label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.account-id .value,
+.account-balance .value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #0E2A47;
+  word-break: break-all;
+}
+
+.balance-amount {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #11805F !important;
+}
+
+.account-savings .balance-amount {
+  color: #D9A441 !important;
+}
+
+.account-details {
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.detail-row:first-child {
+  padding-top: 0;
+}
+
+.detail-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0E2A47;
+}
+
+.card-footer {
+  padding: 1rem 1.5rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.btn-view {
+  width: 100%;
+  padding: 0.875rem;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  color: #0E2A47;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-view:hover {
+  background: #0E2A47;
+  color: white;
+  border-color: #0E2A47;
+}
+
+.btn-view svg {
+  width: 18px;
+  height: 18px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  color: #dee2e6;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #6c757d;
+  margin: 0;
+}
+
+.empty-state p {
+  color: #adb5bd;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accounts-title {
+    font-size: 1.5rem;
+  }
+
+  .balance-amount {
+    font-size: 1.5rem !important;
+  }
+}
