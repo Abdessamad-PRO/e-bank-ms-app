@@ -46,6 +46,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'notifications',
+    canActivate: [roleGuard('CLIENT')],
+    loadComponent: () =>
+      import('./credit/notifications.component').then(m => m.NotificationsComponent)
+  },
+
+  {
     path: 'access-denied',
     loadComponent: () =>
       import('./shared/access-denied.component').then(m => m.AccessDeniedComponent)

@@ -6,7 +6,7 @@ target/
 .env
 .env.*
 !.env.example
-
+data
 ### STS ###
 .apt_generated
 .classpath

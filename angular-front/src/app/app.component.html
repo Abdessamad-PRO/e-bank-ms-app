@@ -4,6 +4,7 @@
     <ul class="navbar-nav me-auto">
       @if (auth.isClient()) {
         <li class="nav-item"><a class="nav-link" routerLink="/client" routerLinkActive="active">Mes crédits</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/notifications" routerLinkActive="active">Notifications</a></li>
       }
       @if (auth.isConseiller()) {
         <li class="nav-item"><a class="nav-link" routerLink="/conseiller" routerLinkActive="active">Espace conseiller</a></li>
