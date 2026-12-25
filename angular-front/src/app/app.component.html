@@ -10,7 +10,7 @@
         <li class="nav-item"><a class="nav-link" routerLink="/conseiller" routerLinkActive="active">Espace conseiller</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/accounts" routerLinkActive="active">Comptes</a></li>
       }
-      @if (auth.isAuthenticated()) {
+      @if (auth.isConseiller()) {
         <li class="nav-item"><a class="nav-link" routerLink="/bot" routerLinkActive="active">Bot</a></li>
       }
     </ul>

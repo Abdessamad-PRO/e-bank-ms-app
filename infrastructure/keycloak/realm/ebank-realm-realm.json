@@ -7,7 +7,6 @@
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
   "resetPasswordAllowed": true,
-
   "roles": {
     "realm": [
       {
@@ -20,7 +19,6 @@
       }
     ]
   },
-
   "clients": [
     {
       "clientId": "ebank-angular",
@@ -47,7 +45,6 @@
       }
     }
   ],
-
   "users": [
     {
       "username": "client1",
@@ -83,6 +80,24 @@
       ],
       "realmRoles": [
         "CONSEILLER"
+      ]
+    },
+    {
+      "username": "client2",
+      "enabled": true,
+      "email": "client2@ebank.local",
+      "emailVerified": true,
+      "firstName": "Client",
+      "lastName": "Deux",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Client123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
       ]
     }
   ]

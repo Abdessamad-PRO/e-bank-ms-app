@@ -1,6 +1,5 @@
 package com.monprojet.ebankbot.telegram;
 
-import com.monprojet.ebankbot.agents.EbankAIAgent;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -19,13 +18,10 @@ public class TelegramBot extends TelegramLongPollingBot {
     @Value("${telegram.username:EBankBot}")
     private String telegramBotUsername;
 
-    private EbankAIAgent aiAgent;
-
     private final CreditDialogue creditDialogue;
 
-    public TelegramBot(EbankAIAgent aiAgent, CreditDialogue creditDialogue) {
+    public TelegramBot(CreditDialogue creditDialogue) {
         this.creditDialogue = creditDialogue;
-        this.aiAgent = aiAgent;
     }
 
     @Override
@@ -55,16 +51,13 @@ public class TelegramBot extends TelegramLongPollingBot {
             String userQuery = update.getMessage().getText();
             Long chatId = update.getMessage().getChatId();
 
-            // Identifiant de conversation unique basé sur l'ID du chat Telegram
-            String conversationId = "telegram-" + chatId;
-
-            // Appel à ton agent IA bancaire
             // Les commandes de credit sont gerees sans l'IA (conversation privee uniquement)
             String responseText = update.getMessage().getChat().isUserChat()
                     ? creditDialogue.traiter(chatId, userQuery)
                     : null;
             if (responseText == null) {
-                responseText = aiAgent.chat(userQuery, conversationId);
+                // L'assistant IA (acces aux donnees de tous les clients) n'est plus public
+                responseText = "Commandes disponibles : /lier CODE, /credit, /statut, /annuler.";
             }
 
             // Préparation et envoi de la réponse à l'utilisateur

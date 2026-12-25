@@ -1,5 +1,7 @@
 package com.monprojet.ebankservice.security;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -18,25 +20,21 @@ import java.util.Map;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, @Value("${mcp.key}") String key) throws Exception {
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(this::extractRoles);
+
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // /mcp reste ouvert provisoirement pour le bot
-                        .requestMatchers("/mcp/**", "/error", "/actuator/health").permitAll()
-                        .requestMatchers("/accounts", "/account/**").hasRole("CONSEILLER")
-                        .anyRequest().authenticated())
-                .oauth2ResourceServer(oauth -> oauth
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(keycloakConverter())))
+                        .requestMatchers("/error", "/actuator/health").permitAll()
+                        .requestMatchers("/mcp").access((authentication, context) ->
+                                new AuthorizationDecision(key.equals(context.getRequest().getHeader("X-MCP-KEY"))))
+                        .anyRequest().hasRole("CONSEILLER")
+                )
+                .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
                 .build();
-    }
-
-    // Keycloak place les rôles dans realm_access.roles : on les convertit en ROLE_xxx
-    private JwtAuthenticationConverter keycloakConverter() {
-        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(this::extractRoles);
-        return converter;
     }
 
     private Collection<GrantedAuthority> extractRoles(Jwt jwt) {
@@ -45,7 +43,7 @@ public class SecurityConfig {
             return List.of();
         }
         return roles.stream()
-                .<GrantedAuthority>map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                .<GrantedAuthority>map(r -> new SimpleGrantedAuthority("ROLE_" + r))
                 .toList();
     }
 }

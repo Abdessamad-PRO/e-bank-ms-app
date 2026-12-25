@@ -28,7 +28,7 @@ export const routes: Routes = [
   {
     path: 'bot',
     component: BotUiComponent,
-    canActivate: [authGuard]
+    canActivate: [roleGuard('CONSEILLER')]
   },
 
   {
