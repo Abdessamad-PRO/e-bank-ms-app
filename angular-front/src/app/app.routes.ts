@@ -31,28 +31,25 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
-  // {
-  //   path: 'client',
-  //   canActivate: [roleGuard('CLIENT')],
-  //   loadComponent: () =>
-  //     import('./credit/client-credit.component')
-  //       .then(m => m.ClientCreditComponent)
-  // },
+  {
+    path: 'client',
+    canActivate: [roleGuard('CLIENT')],
+    loadComponent: () =>
+      import('./credit/client-credit.component').then(m => m.ClientCreditComponent)
+  },
 
-  // {
-  //   path: 'conseiller',
-  //   canActivate: [roleGuard('CONSEILLER')],
-  //   loadComponent: () =>
-  //     import('./credit/conseiller-credit.component')
-  //       .then(m => m.ConseillerCreditComponent)
-  // },
+  {
+    path: 'conseiller',
+    canActivate: [roleGuard('CONSEILLER')],
+    loadComponent: () =>
+      import('./credit/conseiller-credit.component').then(m => m.ConseillerCreditComponent)
+  },
 
-  // {
-  //   path: 'access-denied',
-  //   loadComponent: () =>
-  //     import('./shared/access-denied.component')
-  //       .then(m => m.AccessDeniedComponent)
-  // },
+  {
+    path: 'access-denied',
+    loadComponent: () =>
+      import('./shared/access-denied.component').then(m => m.AccessDeniedComponent)
+  },
 
   {
     path: '**',

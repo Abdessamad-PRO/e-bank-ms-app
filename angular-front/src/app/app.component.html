@@ -1,40 +1,24 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand navbar-light bg-light">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/accounts">Accounts</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/bot">Bot</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
+    <a class="navbar-brand" routerLink="/login">E-Bank</a>
+    <ul class="navbar-nav me-auto">
+      @if (auth.isClient()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/client" routerLinkActive="active">Mes crédits</a></li>
+      }
+      @if (auth.isConseiller()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/conseiller" routerLinkActive="active">Espace conseiller</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/accounts" routerLinkActive="active">Comptes</a></li>
+      }
+      @if (auth.isAuthenticated()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/bot" routerLinkActive="active">Bot</a></li>
+      }
+    </ul>
+    @if (auth.isAuthenticated()) {
+      <span class="navbar-text me-3">{{ auth.getUsername() }}</span>
+      <button class="btn btn-outline-danger btn-sm" (click)="auth.logout()">Déconnexion</button>
+    } @else {
+      <button class="btn btn-primary btn-sm" (click)="auth.login()">Se connecter</button>
+    }
   </div>
 </nav>
 

@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <h3>Demande de crédit</h3>
+
+  @if (reference()) {
+    <div class="alert alert-success">Demande enregistrée. Référence : <strong>{{ reference() }}</strong></div>
+  }
+  @if (erreur()) {
+    <div class="alert alert-danger">{{ erreur() }}</div>
+  }
+
+  <form #f="ngForm" (ngSubmit)="recapituler()" class="row g-2 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Montant (DH)</label>
+      <input class="form-control" type="number" name="montant" [(ngModel)]="montant"
+             required min="1000" max="1000000" [disabled]="aConfirmer()">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Durée (mois)</label>
+      <input class="form-control" type="number" name="duree" [(ngModel)]="duree"
+             required min="6" max="360" step="1" [disabled]="aConfirmer()">
+    </div>
+    <div class="col-md-4 align-self-end">
+      <button class="btn btn-primary" [disabled]="f.invalid || aConfirmer()">Continuer</button>
+    </div>
+  </form>
+
+  @if (aConfirmer()) {
+    <div class="alert alert-warning">
+      Vous demandez <strong>{{ montant | number }} DH</strong> sur <strong>{{ duree }} mois</strong>.
+      <div class="mt-2">
+        <button class="btn btn-success me-2" (click)="confirmer()" [disabled]="envoi()">Confirmer</button>
+        <button class="btn btn-secondary" (click)="aConfirmer.set(false)" [disabled]="envoi()">Modifier</button>
+      </div>
+    </div>
+  }
+
+  <div class="d-flex justify-content-between mt-4">
+    <h4>Mes demandes</h4>
+    <button class="btn btn-outline-secondary btn-sm" (click)="charger()">Actualiser</button>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>Référence</th><th>Montant</th><th>Durée</th><th>Canal</th><th>Dépôt</th><th>Statut</th><th>Motif</th></tr>
+    </thead>
+    <tbody>
+      @for (d of demandes(); track d.reference) {
+        <tr>
+          <td>{{ d.reference }}</td>
+          <td>{{ d.montant | number }} DH</td>
+          <td>{{ d.dureeMois }} mois</td>
+          <td>{{ d.canal }}</td>
+          <td>{{ d.dateDepot | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ libelles[d.statut] }}</td>
+          <td>{{ d.motif }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7">Aucune demande.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,59 @@
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CreditService, Demande, LIBELLES, TableauDeBord } from './credit.service';
+
+@Component({
+  selector: 'app-conseiller-credit',
+  imports: [FormsModule, DatePipe, DecimalPipe],
+  templateUrl: './conseiller-credit.component.html'
+})
+export class ConseillerCreditComponent implements OnInit {
+  private readonly api = inject(CreditService);
+  readonly libelles = LIBELLES;
+
+  du = '';
+  au = '';
+  motifs: Record<string, string> = {};
+
+  readonly stats = signal<TableauDeBord | null>(null);
+  readonly demandes = signal<Demande[]>([]);
+  readonly erreur = signal('');
+
+  ngOnInit() {
+    this.actualiser();
+  }
+
+  actualiser() {
+    this.erreur.set('');
+    this.chargerStats();
+    this.api.toutes().subscribe({
+      next: d => this.demandes.set(d),
+      error: () => this.erreur.set('Impossible de charger les demandes.')
+    });
+  }
+
+  chargerStats() {
+    this.api.tableauDeBord(this.du, this.au).subscribe({
+      next: s => this.stats.set(s),
+      error: () => this.erreur.set('Impossible de charger le tableau de bord.')
+    });
+  }
+
+  decider(d: Demande, acceptee: boolean) {
+    this.api.decider(d.reference, acceptee, this.motifs[d.reference].trim()).subscribe({
+      next: () => this.actualiser(),
+      error: (e: HttpErrorResponse) => {
+        this.actualiser();
+        this.erreur.set(e.status === 409 ? 'Cette demande a déjà été traitée.' : 'La décision a échoué.');
+      }
+    });
+  }
+
+  delai(secondes: number): string {
+    if (secondes < 60) return `${Math.round(secondes)} s`;
+    if (secondes < 3600) return `${Math.round(secondes / 60)} min`;
+    return `${(secondes / 3600).toFixed(1)} h`;
+  }
+}
