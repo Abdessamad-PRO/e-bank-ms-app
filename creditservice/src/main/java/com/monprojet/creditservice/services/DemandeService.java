@@ -2,7 +2,9 @@ package com.monprojet.creditservice.services;
 
 import com.monprojet.creditservice.dto.*;
 import com.monprojet.creditservice.entities.*;
+import com.monprojet.creditservice.events.CreditEvent;
 import com.monprojet.creditservice.repository.DemandeRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,13 +19,18 @@ public class DemandeService {
 
     private final DemandeRepository repository;
 
-    public DemandeService(DemandeRepository repository) {
+    private final ApplicationEventPublisher events;
+
+    public DemandeService(DemandeRepository repository, ApplicationEventPublisher events) {
         this.repository = repository;
+        this.events = events;
     }
 
     public DemandeCredit deposer(String clientId, String clientNom, DepotRequest request, Canal canal) {
-        return repository.save(new DemandeCredit(
+        DemandeCredit demande = repository.save(new DemandeCredit(
                 clientId, clientNom, request.montant(), request.dureeMois(), canal));
+        events.publishEvent(CreditEvent.depot(demande));
+        return demande;
     }
 
     public List<DemandeCredit> mesDemandes(String clientId) {
@@ -48,6 +55,7 @@ public class DemandeService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Demande deja traitee");
         }
         demande.decider(request.acceptee() ? Statut.ACCEPTEE : Statut.REFUSEE, request.motif());
+        events.publishEvent(CreditEvent.decision(demande));
         return demande;
     }
 

@@ -16,6 +16,13 @@ services:
     networks:
       - ebank-network
 
+  kafka:
+    image: apache/kafka:4.0.0
+    container_name: ebank-kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+
 volumes:
   keycloak_data:
 
