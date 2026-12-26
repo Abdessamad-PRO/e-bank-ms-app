@@ -24,6 +24,7 @@ public class DemandeCredit {
     @Enumerated(EnumType.STRING)
     private Statut statut;
     @Enumerated(EnumType.STRING)
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.VARCHAR)
     private Canal canal;
 
     private String motif;

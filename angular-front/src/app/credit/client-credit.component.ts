@@ -38,7 +38,7 @@ export class ClientCreditComponent implements OnInit {
   readonly parStatut = computed(() => this.parts('statut', [
     ['EN_ATTENTE', 'En attente', '#F5A623'], ['ACCEPTEE', 'Acceptées', '#12A97B'], ['REFUSEE', 'Refusées', '#E0364C']]));
   readonly parCanal = computed(() => this.parts('canal', [
-    ['ANGULAR', 'Application web', '#1F5EFF'], ['TELEGRAM', 'Telegram', '#7C3AED']]));
+    ['ANGULAR', 'Application web', '#1F5EFF'], ['TELEGRAM', 'Telegram', '#7C3AED'], ['DISCORD', 'Discord', '#12A97B']]));
 
   ngOnInit() {
     this.charger();

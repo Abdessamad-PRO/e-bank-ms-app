@@ -9,7 +9,7 @@ export interface Demande {
   montant: number;
   dureeMois: number;
   statut: Statut;
-  canal: 'ANGULAR' | 'TELEGRAM';
+  canal: 'ANGULAR' | 'TELEGRAM' | 'DISCORD';
   motif?: string;
   dateDepot: string;
   dateDecision?: string;

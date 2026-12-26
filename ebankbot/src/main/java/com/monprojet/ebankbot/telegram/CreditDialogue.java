@@ -16,7 +16,7 @@ public class CreditDialogue {
     private record Saisie(BigDecimal montant, Integer duree) {}
 
     // En memoire : un echange interrompu ne cree rien
-    private final Map<Long, Saisie> saisies = new ConcurrentHashMap<>();
+    private final Map<String, Saisie> saisies = new ConcurrentHashMap<>();
     private final CreditMcpClient mcp;
 
     public CreditDialogue(CreditMcpClient mcp) {
@@ -24,9 +24,9 @@ public class CreditDialogue {
     }
 
     /** Retourne la reponse, ou null si le message ne concerne pas le credit. */
-    public String traiter(long chatId, String texte) {
+    public String traiter(String chatId, String texte) {
         String message = texte.trim();
-        String id = String.valueOf(chatId);
+        String id = chatId;
 
         if (message.equalsIgnoreCase("/annuler")) {
             saisies.remove(chatId);

@@ -38,7 +38,12 @@ public class LiaisonService {
         if (liaison == null || liaison.getExpiration().isBefore(Instant.now())) {
             return false;
         }
-        liens.deleteByClientId(liaison.getClientId());
+        // Un lien par messagerie : lier Discord ne supprime pas Telegram
+        if (chatId.startsWith("discord-")) {
+            liens.deleteByClientIdAndChatIdLike(liaison.getClientId(), "discord-%");
+        } else {
+            liens.deleteByClientIdAndChatIdNotLike(liaison.getClientId(), "discord-%");
+        }
         liens.flush();
         liens.save(new LienTelegram(chatId, liaison.getClientId(), liaison.getClientNom()));
         codes.delete(liaison);

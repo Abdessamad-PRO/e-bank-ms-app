@@ -53,7 +53,7 @@ public class TelegramBot extends TelegramLongPollingBot {
 
             // Les commandes de credit sont gerees sans l'IA (conversation privee uniquement)
             String responseText = update.getMessage().getChat().isUserChat()
-                    ? creditDialogue.traiter(chatId, userQuery)
+                    ? creditDialogue.traiter(String.valueOf(chatId), userQuery)
                     : null;
             if (responseText == null) {
                 // L'assistant IA (acces aux donnees de tous les clients) n'est plus public

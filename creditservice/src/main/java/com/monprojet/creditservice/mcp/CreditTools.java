@@ -47,7 +47,8 @@ public class CreditTools {
         if (!validator.validate(request).isEmpty()) {
             return "ERREUR: montant (1000 a 1000000) ou duree (6 a 360 mois) invalide.";
         }
-        return demandes.deposer(lien.getClientId(), lien.getClientNom(), request, Canal.TELEGRAM)
+        return demandes.deposer(lien.getClientId(), lien.getClientNom(), request,
+                        chatId.startsWith("discord-") ? Canal.DISCORD : Canal.TELEGRAM)
                 .getReference();
     }
 
