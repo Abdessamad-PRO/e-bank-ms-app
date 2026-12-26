@@ -17,8 +17,8 @@ h3,h4{font-weight:800;color:var(--encre)}
 .btn-primary,.btn-success{--bs-btn-bg:var(--vert);--bs-btn-border-color:var(--vert);--bs-btn-hover-bg:#1546c7;--bs-btn-hover-border-color:#1546c7;--bs-btn-active-bg:#1546c7;--bs-btn-disabled-bg:#7fae9f;--bs-btn-disabled-border-color:#7fae9f}
 .form-control{border-radius:10px;padding:.6rem .8rem;transition:.2s}
 .form-control:focus{border-color:var(--vert);box-shadow:0 0 0 4px rgba(31,94,255,.18)}
-.card{border:1px solid #dde5ec;border-radius:14px}
-.table{background:#fff;border-radius:14px;overflow:hidden;--bs-table-hover-bg:#eef3ff}
+.card{border:1px solid #dde5ec;border-radius:16px;box-shadow:0 2px 10px rgba(10,42,94,.05)}
+.table{background:#fff;border-radius:16px;overflow:hidden;--bs-table-hover-bg:#eef3ff;box-shadow:0 2px 10px rgba(10,42,94,.05)}
 .table thead th{background:#e6edf3;color:var(--encre)}
 .table tbody tr:hover>*{background:#eef3ff}
 app-client-credit .container,app-conseiller-credit .container{overflow-x:auto;padding-bottom:2rem}
@@ -29,6 +29,7 @@ app-conseiller-credit .row.text-center .card:hover{transform:translateY(-4px);bo
 app-conseiller-credit .row.text-center .col:nth-child(1) .card{border-top-color:var(--or)}
 app-conseiller-credit .row.text-center .col:nth-child(2) .card{border-top-color:var(--vert)}
 app-conseiller-credit .row.text-center .col:nth-child(3) .card{border-top-color:#b93838}
+.list-group{border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(10,42,94,.05)}
 .list-group-item{transition:.2s}.list-group-item:hover{border-left:5px solid var(--or)}
 .alert{border-radius:12px;animation:entre .35s ease-out}
 @keyframes entre{from{opacity:0;transform:translateY(-8px)}}

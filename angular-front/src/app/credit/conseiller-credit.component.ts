@@ -39,7 +39,14 @@ export class ConseillerCreditComponent implements OnInit {
     this.erreur.set('');
     this.chargerStats();
     this.api.toutes().subscribe({
-      next: d => this.demandes.set(d),
+      next: d => {
+        // Initialise le champ motif de chaque demande : sinon le template
+        // plante sur motifs[reference].trim() et le tableau ne s'affiche pas.
+        for (const x of d) {
+          if (!(x.reference in this.motifs)) this.motifs[x.reference] = '';
+        }
+        this.demandes.set(d);
+      },
       error: () => this.erreur.set('Impossible de charger les demandes.')
     });
   }
@@ -52,7 +59,7 @@ export class ConseillerCreditComponent implements OnInit {
   }
 
   decider(d: Demande, acceptee: boolean) {
-    this.api.decider(d.reference, acceptee, this.motifs[d.reference].trim()).subscribe({
+    this.api.decider(d.reference, acceptee, (this.motifs[d.reference] ?? '').trim()).subscribe({
       next: () => this.actualiser(),
       error: (e: HttpErrorResponse) => {
         this.actualiser();

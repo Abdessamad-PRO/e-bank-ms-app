@@ -1,12 +1,373 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
 
-.login-pf body,body{background:radial-gradient(circle at 80% 15%,#1F5EFF 0,transparent 45%),#0A2A5E!important;font-family:'Manrope',system-ui,sans-serif}
-#kc-header-wrapper{font-size:0!important;display:flex;flex-direction:column;align-items:center}
-#kc-header-wrapper::before{content:"";width:84px;height:84px;background:url(../img/logo.svg) center/contain no-repeat;border:2px solid #D9A441;border-radius:22px}
-#kc-header-wrapper::after{content:"E-Bank";font-size:2rem;font-weight:800;color:#fff;margin-top:.6rem}
-.pf-v5-c-login__main{border-radius:18px;border-top:5px solid #D9A441;box-shadow:0 25px 50px rgba(0,0,0,.35);animation:monte .5s ease-out}
-#kc-page-title{color:#0A2A5E;font-weight:800}
-#kc-login{background:#1F5EFF;border-radius:10px;font-weight:600;transition:.2s}
-#kc-login:hover{background:#1546c7;transform:translateY(-2px);box-shadow:0 8px 16px rgba(31,94,255,.35)}
-@keyframes monte{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root {
+  --encre: #0A2A5E;
+  --encre-fonce: #06173a;
+  --bleu: #1F5EFF;
+  --violet: #6D4AFF;
+  --or: #D9A441;
+  --brume: #EEF2F9;
+}
+
+/* ===== Fond général ===== */
+html, body {
+  background: var(--brume) !important;
+  font-family: 'Manrope', system-ui, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+}
+
+body.pf-v5-c-login,
+body.login-pf-page,
+.pf-v5-c-login,
+.login-pf-page {
+  background: var(--brume) !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== Carte centrale : 1 SEULE LIGNE, 2 COLONNES COLLÉES ===== */
+.pf-v5-c-login__container,
+#kc-container-wrapper,
+.pf-v5-c-login:has(> #kc-header),
+:has(> #kc-header):has(> .pf-v5-c-login__main),
+:has(> #kc-header):has(> #kc-content),
+:has(> #kc-header):has(> .card-pf) {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: 1fr !important; /* UNE seule ligne qui prend 100% de la hauteur */
+  grid-auto-rows: 0 !important;       /* Interdit toute ligne cachée en bas */
+  gap: 0 !important;
+  column-gap: 0 !important;
+  row-gap: 0 !important;
+  align-items: stretch !important;
+  align-content: stretch !important;
+  width: min(1060px, 95vw) !important;
+  max-width: 1060px !important;
+  min-height: 580px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border-radius: 26px !important;
+  overflow: hidden !important;
+  box-shadow: 0 25px 70px rgba(10, 42, 94, 0.16) !important;
+}
+
+/* Supprimer les enfants parasites qui créaient la bande blanche en bas */
+.pf-v5-c-login__container > .pf-v5-c-login__main-footer,
+#kc-container-wrapper > .pf-v5-c-login__main-footer,
+#kc-container > .pf-v5-c-login__main-footer,
+:has(> #kc-header):has(> .pf-v5-c-login__main) > :not(#kc-header):not(.pf-v5-c-login__main),
+:has(> #kc-header):has(> #kc-content) > :not(#kc-header):not(#kc-content) {
+  display: none !important;
+}
+
+/* ===== Panneau GAUCHE : dégradé + logo, étiré à 100% ===== */
+#kc-header {
+  grid-column: 1 !important;
+  grid-row: 1 / -1 !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 2.5rem !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #0A2A5E 0%, #1648C4 42%, #1F5EFF 72%, #6D4AFF 100%) !important;
+}
+
+#kc-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+          radial-gradient(circle at 82% 18%, rgba(109, 74, 255, .45), transparent 50%),
+          radial-gradient(circle at 15% 85%, rgba(31, 94, 255, .35), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#kc-header::after {
+  content: "Votre banque digitale, partout avec vous.";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  text-align: center;
+  color: #dbe6ff;
+  font-size: 1rem;
+  z-index: 2;
+}
+
+#kc-header-wrapper {
+  position: relative;
+  z-index: 2;
+  font-size: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#kc-header-wrapper::before {
+  content: "";
+  width: 120px;
+  height: 120px;
+  background: url(../img/logo.svg) center/contain no-repeat;
+  border: 3px solid var(--or);
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+
+#kc-header-wrapper::after {
+  content: "E-BANK";
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 1.1rem;
+  letter-spacing: .04em;
+}
+
+/* ===== Panneau DROIT : formulaire blanc collé, étiré à 100% ===== */
+#kc-content,
+#kc-content-wrapper,
+.pf-v5-c-login__main,
+.card-pf {
+  grid-column: 2 !important;
+  grid-row: 1 / -1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Padding uniquement sur le bloc principal du formulaire */
+.pf-v5-c-login__main,
+.card-pf {
+  padding: 2.5rem 3.2rem !important;
+  animation: monte .45s ease-out;
+}
+
+#kc-content,
+#kc-content-wrapper {
+  padding: 0 !important;
+}
+
+@keyframes monte {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.pf-v5-c-login__main-header {
+  border: none !important;
+  padding: 0 0 1.2rem 0 !important;
+  background: transparent !important;
+}
+
+#kc-page-title {
+  color: var(--encre) !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  font-size: 1.7rem !important;
+}
+
+/* ===== Champs : suppression du double cadre ===== */
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+.pf-v5-c-form-control {
+  border: 1px solid #d5dde8 !important;
+  border-radius: 12px !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  outline: none !important;
+  min-height: 44px !important;
+  height: auto !important;
+}
+
+span.pf-v5-c-form-control {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 .9rem !important;
+}
+
+input.pf-v5-c-form-control {
+  padding: .65rem .9rem !important;
+}
+
+.pf-v5-c-form-control input,
+.pf-v5-c-input-group input,
+input.pf-v5-c-form-control:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--encre) !important;
+  width: 100% !important;
+  margin: 0 !important;
+  font: inherit !important;
+}
+
+.pf-v5-c-form-control:focus-within,
+input.pf-v5-c-form-control:focus {
+  border-color: var(--bleu) !important;
+  box-shadow: 0 0 0 4px rgba(31, 94, 255, .15) !important;
+  outline: none !important;
+}
+
+/* Mot de passe + œil : un seul bloc */
+.pf-v5-c-input-group {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  border: 1px solid #d5dde8 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.pf-v5-c-input-group:focus-within {
+  border-color: var(--bleu) !important;
+  box-shadow: 0 0 0 4px rgba(31, 94, 255, .15) !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control,
+.pf-v5-c-input-group span.pf-v5-c-form-control {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button {
+  border: none !important;
+  border-left: 1px solid #d5dde8 !important;
+  border-radius: 0 !important;
+  background: #f8fafc !important;
+  color: #33415c !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 .9rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.pf-v5-c-form__label,
+.control-label {
+  font-weight: 600 !important;
+  color: #33415c !important;
+}
+
+/* --- Bouton --- */
+#kc-login,
+.pf-v5-c-button.pf-m-primary,
+.btn-primary {
+  background: var(--bleu) !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  padding: .75rem 1rem !important;
+  color: #fff !important;
+  transition: .2s;
+}
+
+#kc-login:hover,
+.pf-v5-c-button.pf-m-primary:hover,
+.btn-primary:hover {
+  background: #1546c7 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(31, 94, 255, .35) !important;
+}
+
+/* --- Liens --- */
+.pf-v5-c-login__main a,
+.pf-v5-c-login__main .pf-v5-c-button.pf-m-link,
+.card-pf a {
+  color: var(--bleu) !important;
+}
+
+.pf-v5-c-login__main a:hover,
+.card-pf a:hover {
+  color: #1546c7 !important;
+}
+
+/* --- Alertes --- */
+.pf-v5-c-alert,
+.alert {
+  border-radius: 12px !important;
+}
+
+/* --- Mobile --- */
+@media (max-width: 820px) {
+  .pf-v5-c-login__container,
+  #kc-container-wrapper,
+  .pf-v5-c-login:has(> #kc-header),
+  :has(> #kc-header):has(> .pf-v5-c-login__main),
+  :has(> #kc-header):has(> #kc-content),
+  :has(> #kc-header):has(> .card-pf) {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 1fr !important;
+    min-height: auto !important;
+    width: min(460px, 95vw) !important;
+  }
+
+  #kc-header {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 240px !important;
+    padding: 1.5rem !important;
+  }
+
+  #kc-header::after {
+    display: none !important;
+  }
+
+  #kc-content,
+  #kc-content-wrapper,
+  .pf-v5-c-login__main,
+  .card-pf {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    padding: 2rem !important;
+  }
+}

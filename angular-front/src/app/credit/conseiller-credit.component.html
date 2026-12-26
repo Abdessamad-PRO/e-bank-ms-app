@@ -55,9 +55,9 @@
               <input class="form-control mb-1" placeholder="Motif (obligatoire)" maxlength="250"
                      [(ngModel)]="motifs[d.reference]">
               <button class="btn btn-success btn-sm me-1" (click)="decider(d, true)"
-                      [disabled]="!motifs[d.reference].trim()">Accepter</button>
+                      [disabled]="!motifs[d.reference]?.trim()">Accepter</button>
               <button class="btn btn-danger btn-sm" (click)="decider(d, false)"
-                      [disabled]="!motifs[d.reference].trim()">Refuser</button>
+                      [disabled]="!motifs[d.reference]?.trim()">Refuser</button>
             } @else {
               {{ d.motif }}
             }
