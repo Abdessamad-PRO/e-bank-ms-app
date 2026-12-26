@@ -6,7 +6,9 @@ target/
 .env
 .env.*
 !.env.example
-data
+/META-INF
+/org
+/data
 ### STS ###
 .apt_generated
 .classpath
