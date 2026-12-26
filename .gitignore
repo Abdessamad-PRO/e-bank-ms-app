@@ -8,7 +8,7 @@ target/
 !.env.example
 /META-INF
 /org
-/data
+data
 ### STS ###
 .apt_generated
 .classpath
