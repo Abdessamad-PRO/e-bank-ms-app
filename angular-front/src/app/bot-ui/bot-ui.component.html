@@ -1,78 +1,20 @@
-<div class="chatbot-container">
-  <div class="chatbot-header">
-    <div class="header-left">
-      <div class="bot-avatar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-          <circle cx="9" cy="9" r="1"/>
-          <circle cx="15" cy="9" r="1"/>
-        </svg>
-      </div>
-      <div class="header-info">
-        <h2 class="header-title">Assistant E-Bank</h2>
-        <p class="header-subtitle">Je suis là pour vous aider</p>
-      </div>
-    </div>
-    <div class="header-status">
-      <span class="status-indicator online"></span>
-      <span class="status-text">En ligne</span>
-    </div>
-  </div>
-
-  <div class="chatbot-messages" id="chatMessages">
-    <div class="message bot-message">
-      <div class="message-avatar bot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-          <circle cx="9" cy="9" r="1"/>
-          <circle cx="15" cy="9" r="1"/>
-        </svg>
-      </div>
-      <div class="message-content">
-        <p>Bonjour ! Je suis votre assistant bancaire intelligent. Comment puis-je vous aider aujourd'hui ?</p>
-      </div>
-    </div>
-
-    @if(response$ |async; as response){
-      @if(response.type=="Response"){
-        <div class="message bot-message">
-          <div class="message-avatar bot">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-              <circle cx="9" cy="9" r="1"/>
-              <circle cx="15" cy="9" r="1"/>
-            </svg>
-          </div>
-          <div class="message-content">
-            <markdown [data]="response.content"></markdown>
-          </div>
-        </div>
-      }
-    }
-  </div>
-
-  <div class="chatbot-input-area">
-    @if(loadingService.isloading()){
-      <div class="typing-indicator">
-        <span></span>
-        <span></span>
-        <span></span>
+<div class="chat">
+  <header>
+    <b><i class="bi bi-robot"></i> Assistant E-Bank</b>
+    <button (click)="chat.effacer()" [disabled]="chat.enCours()">Effacer</button>
+  </header>
+  <div class="messages" #zone>
+    <div class="bulle">Bonjour ! Posez-moi une question sur les clients, les comptes ou les demandes de crédit.</div>
+    @for (m of chat.messages(); track $index) {
+      <div class="bulle" [class.moi]="m.moi">
+        @if (m.moi) { {{ m.texte }} }
+        @else if (m.texte) { <markdown [data]="m.texte" /> }
+        @else { <em>L'assistant réfléchit…</em> }
       </div>
     }
-    <div class="input-wrapper">
-      <input 
-        [(ngModel)]="query" 
-        type="text" 
-        class="chat-input" 
-        placeholder="Posez votre question..."
-        (keyup.enter)="askAgentStream()"
-      >
-      <button (click)="askAgentStream()" class="send-button" [disabled]="!query || loadingService.isloading()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
-      </button>
-    </div>
+  </div>
+  <div class="saisie">
+    <input [(ngModel)]="query" (keydown.enter)="envoyer()" placeholder="Posez votre question..." aria-label="Question">
+    <button (click)="envoyer()" [disabled]="!query.trim() || chat.enCours()" aria-label="Envoyer"><i class="bi bi-send"></i></button>
   </div>
 </div>

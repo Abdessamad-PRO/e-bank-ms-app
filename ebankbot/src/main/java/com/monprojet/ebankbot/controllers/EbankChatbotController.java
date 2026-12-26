@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
-import java.awt.*;
 
 @RestController
 public class EbankChatbotController {
@@ -20,15 +19,15 @@ public class EbankChatbotController {
     @GetMapping(value = "/chat", produces = MediaType.TEXT_PLAIN_VALUE)
     public String chat(
             @RequestParam(name="query", defaultValue = "Bonjour") String query,
-            @RequestParam(name="conversationId", defaultValue = "default-user") String conversationId
+            java.security.Principal principal
     ){
-        return ebankAIAgent.chat(query, conversationId);
+        return ebankAIAgent.chat(query, principal.getName());
     }
     @GetMapping(value ="/chatStream", produces = MediaType.TEXT_PLAIN_VALUE)
     public Flux<String> chatStream(
             @RequestParam(name="query", defaultValue = "Bonjour") String query,
-            @RequestParam(name="conversationId", defaultValue = "default-user") String conversationId
+            java.security.Principal principal
     ){
-        return ebankAIAgent.chatStream(query, conversationId);
+        return ebankAIAgent.chatStream(query, principal.getName());
     }
 }

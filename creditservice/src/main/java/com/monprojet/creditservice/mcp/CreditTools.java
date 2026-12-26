@@ -65,4 +65,21 @@ public class CreditTools {
                 .collect(Collectors.joining("\n"));
         return liste.isEmpty() ? "Aucune demande." : liste;
     }
+
+    @McpTool(name = "lister_demandes_credit", description = "Toutes les demandes de credit")
+    public String toutes() {
+        String liste = demandes.toutes().stream()
+                .map(d -> d.getReference() + " | client " + d.getClientNom() + " | " + d.getMontant().toPlainString()
+                        + " MAD | " + d.getDureeMois() + " mois | " + d.getStatut() + " | " + d.getCanal()
+                        + " | depot " + d.getDateDepot() + (d.getMotif() == null ? "" : " | motif " + d.getMotif()))
+                .collect(Collectors.joining("\n"));
+        return liste.isEmpty() ? "Aucune demande." : liste;
+    }
+
+    @McpTool(name = "statistiques_demandes_credit", description = "Compteurs et delai moyen de decision")
+    public String statistiques() {
+        var t = demandes.tableauDeBord(null, null);
+        return "En attente : " + t.enAttente() + ", acceptees : " + t.acceptees() + ", refusees : "
+                + t.refusees() + ", delai moyen en secondes : " + t.delaiMoyenSecondes();
+    }
 }
