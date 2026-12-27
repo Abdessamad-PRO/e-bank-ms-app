@@ -5,7 +5,7 @@ Application bancaire en microservices. Un client dépose une demande de crédit 
 **Module :** Systèmes Distribués et DevOps 2026
 
 ## Sommaire
-1. [Vidéo demo de l'application](#Vidéo-demo-de-l'application)
+1. [Vidéo demo de l'application](#vidéo-demo-de-lapplication)
 2. [Fonctionnalités](#fonctionnalités)
 3. [Technologies](#technologies)
 4. [Architecture](#architecture)
