@@ -5,21 +5,26 @@ Application bancaire en microservices. Un client dépose une demande de crédit 
 **Module :** Systèmes Distribués et DevOps 2026
 
 ## Sommaire
-1. [Fonctionnalités](#fonctionnalités)
-2. [Technologies](#technologies)
-3. [Architecture](#architecture)
-4. [Diagrammes](#diagrammes)
-5. [Structure du projet](#structure-du-projet)
-6. [Lancement](#lancement)
-7. [Comptes de démonstration](#comptes-de-démonstration)
-8. [Chatbots](#chatbots)
-9. [API](#api)
-10. [Kafka](#kafka)
-11. [Sécurité](#sécurité)
-12. [Captures d’écran](#captures-décran)
-13. [Scénarios de test](#scénarios-de-test)
-14. [Dépannage](#dépannage)
-15. [Limites et perspectives](#limites-et-perspectives)
+1. [Vidéo demo de l'application](#Vidéo-demo-de-l'application)
+2. [Fonctionnalités](#fonctionnalités)
+3. [Technologies](#technologies)
+4. [Architecture](#architecture)
+5. [Diagrammes](#diagrammes)
+6. [Structure du projet](#structure-du-projet)
+7. [Lancement](#lancement)
+8. [Comptes de démonstration](#comptes-de-démonstration)
+9. [Chatbots](#chatbots)
+10. [API](#api)
+11. [Kafka](#kafka)
+12. [Sécurité](#sécurité)
+13. [Captures d’écran](#captures-décran)
+14. [Scénarios de test](#scénarios-de-test)
+15. [Dépannage](#dépannage)
+16. [Limites et perspectives](#limites-et-perspectives)
+
+## Vidéo demo de l'application
+
+https://github.com/user-attachments/assets/eafe4214-11d4-4ea4-9a37-46cdafebc8d6
 
 ## Fonctionnalités
 
